@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rein — demo video</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #090c11; color: #e8eef5; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h1 span { color: #58a6ff; }
+  p.lede { color: #96a3b2; margin: 0 0 28px; }
+  video { width: 100%; border: 1px solid #232c38; border-radius: 10px; background: #000; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  ul { margin: 0 0 20px; padding-left: 20px; color: #c7d1dc; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: #8fd3b6; word-break: break-all; }
+  a { color: #58a6ff; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { text-align: left; padding: 6px 10px; border-bottom: 1px solid #1b2430; }
+  th { color: #96a3b2; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span>Rein</span> — the spending account your AI agent can't escape</h1>
+  <p class="lede">Two-minute walkthrough of the live console on Stellar testnet: an agent paying inside its caps, and the same agent being refused on chain when it tries not to. English narration, captions included.</p>
+
+  <video controls preload="metadata" poster="poster.png" src="rein-demo.mp4">
+    <track kind="captions" src="captions.vtt" srclang="en" label="English" default>
+    Your browser cannot play the video. The file is <a href="rein-demo.mp4">rein-demo.mp4</a>.
+  </video>
+
+  <h2>What the video shows</h2>
+  <ul>
+    <li>The console reads the account, the policy and the receipts straight from Stellar testnet — there is no database behind it.</li>
+    <li>A payment inside the caps settles: ledger 6248630, status Successful.</li>
+    <li>One unit over the per-transaction cap fails: ledger 6248631, status Failed, because <code>GuardPolicy.enforce</code> panicked inside <code>check_auth</code> and the network would not settle it.</li>
+    <li>Every allowed payment leaves a <code>PaymentGuarded</code> receipt event that the agent cannot edit.</li>
+  </ul>
+
+  <h2>Verify it yourself</h2>
+  <table>
+    <tr><th>What</th><th>Where</th></tr>
+    <tr><td>Live console</td><td><a href="https://rein.yuzubox.workers.dev">rein.yuzubox.workers.dev</a></td></tr>
+    <tr><td>Source</td><td><a href="https://github.com/yuzubox7/rein">github.com/yuzubox7/rein</a></td></tr>
+    <tr><td>Allowed payment</td><td><a href="https://stellar.expert/explorer/testnet/tx/7ce3981d392f229292f93974df274857b764957a4578d73164bf9b016ba09e4b">ledger 6248630 · Successful</a></td></tr>
+    <tr><td>Over-cap refusal</td><td><a href="https://stellar.expert/explorer/testnet/tx/d2d9e4ce7c11ba3b989b85426c93201318752c070f62ed54e2e1777d57f811d5">ledger 6248631 · Failed</a></td></tr>
+    <tr><td>Wrong-merchant refusal</td><td><a href="https://stellar.expert/explorer/testnet/tx/9cda7a8dcfdb1adb6001e03b023a331aad63fb298f9ea9f405e11c221459ed3e">Failed</a></td></tr>
+    <tr><td>Paused-agent refusal</td><td><a href="https://stellar.expert/explorer/testnet/tx/75bb62cac063f3fb1eb2ac5de90298b5a0fa998967c0685be56b1c4928249496">Failed</a></td></tr>
+  </table>
+
+  <h2>Contracts (Stellar testnet)</h2>
+  <ul>
+    <li>ReinAccount <code>CB5LIIQ762YSGRSTD2MKRHSJSEYHXZLFNEPH6MCLZHS5G4M5F2QYJ52P</code></li>
+    <li>GuardPolicy <code>CCEFZFCGCDATG7CE6OFDMIVHLVLERJUR2VYBLR6TMX5P22YD2WT33FBQ</code></li>
+    <li>rUSD demo asset <code>CB66E5MAKW6QHU4TJ7JL62BUXKDNNIFTAU7TZAWSHZW243HRV5TE5ICL</code></li>
+  </ul>
+  <p style="color:#96a3b2;font-size:14px">Testnet only. No real money, no private keys, no KYC anywhere in this demo.</p>
+</main>
+</body>
+</html>
