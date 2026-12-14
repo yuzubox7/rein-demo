@@ -8,15 +8,16 @@ key and hope. Or keep it away from money and watch it do nothing
 useful. Rein is the third option.
 
 2
-00:00:16.798 --> 00:00:37.724
+00:00:16.798 --> 00:00:39.116
 This is a live console on Stellar testnet, reading the chain and
 nothing else. The agent has its own account, funded with a demo
 stablecoin. Its rules are held by a policy contract: at most two per
-transaction, one allowlisted merchant, fifty in a six-thousand ledger
-window. The agent cannot change any of that. Only the owner key can.
+transaction, one allowlisted merchant, and fifty inside a rolling
+budget window. The agent cannot change any of that. Only the owner key
+can.
 
 3
-00:00:37.724 --> 00:00:59.178
+00:00:39.116 --> 00:01:00.570
 The agent asks to pay one unit. The network calls the account's
 check_auth, and check_auth calls the policy. It is inside the caps, so
 the transfer settles. Here it is on the explorer: ledger six two four
@@ -25,7 +26,7 @@ receipt event in the same transaction, which is where the console
 reads it from.
 
 4
-00:00:59.178 --> 00:01:20.632
+00:01:00.570 --> 00:01:22.024
 Now the same agent tries nine, over its two per transaction cap. The
 transaction is rejected before a single unit moves: the explorer shows
 it failed at the next ledger, because the contract refused the
@@ -33,7 +34,7 @@ authorization and the network will not settle it. An unlisted merchant
 gets the same answer. So does a paused agent.
 
 5
-00:01:20.632 --> 00:01:37.070
+00:01:22.024 --> 00:01:38.462
 Revoke is one transaction, and every payment that was allowed leaves a
 receipt anyone can audit. The account is the only thing that can move
 its funds, and it will not sign for a payment the policy rejects.
